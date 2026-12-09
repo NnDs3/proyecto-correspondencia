@@ -22,7 +22,7 @@ db_config = {
     'database': 'correspondencia',
     'port': 3307
 }
-# Función para conectar a la BD
+
 def get_db_connection():
     try:
         conn = mysql.connector.connect(**db_config)
@@ -51,7 +51,6 @@ def login():
         return jsonify({"error": "Error de conexión a la BD"}), 500
 
     cursor = conn.cursor(dictionary=True)
-    # Buscamos al usuario por email (Tabla 'usuario' del PDF)
     cursor.execute("SELECT * FROM usuario WHERE email = %s", (email,))
     user = cursor.fetchone()
     
@@ -59,14 +58,10 @@ def login():
     conn.close()
 
     if user:
-        # Aquí compararíamos la contraseña. 
-        # NOTA: Como en el PDF los hashes son de prueba ('hash_demo_1'), 
-        # de momento haremos una validación directa para que puedan probar.
-        # Cuando el Inciso A cree la BD real, usa: bcrypt.check_password_hash(user['password_hash'], password)
+
         
-        if password == user['password_hash']: # Cambiar esto a bcrypt en producción
-            
-            # Generar el Token JWT
+        if password == user['password_hash']: 
+
             token = jwt.encode({
                 'id_usuario': user['id_usuario'],
                 'email': user['email'],
