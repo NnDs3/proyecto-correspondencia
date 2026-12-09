@@ -31,16 +31,12 @@ def get_db_connection():
         print(f"Error conectando a MySQL: {e}")
         return None
 
-# ==========================================
-# 1. RUTA DE INICIO (Para probar que corre)
-# ==========================================
+
 @app.route('/')
 def inicio():
     return jsonify({"mensaje": "API del Sistema de Correspondencia funcionando"})
 
-# ==========================================
-# 2. CONFIGURACIÓN JWT: RUTA DE LOGIN
-# ==========================================
+
 @app.route('/api/login', methods=['POST'])
 def login():
     data = request.get_json()
@@ -86,9 +82,7 @@ def login():
     else:
         return jsonify({"error": "Usuario no encontrado"}), 404
 
-# ==========================================
-# 3. EJEMPLO DE RUTA PROTEGIDA CON JWT
-# ==========================================
+
 @app.route('/api/perfil', methods=['GET'])
 def perfil():
     # Obtener el token del encabezado (Header) de la petición
@@ -113,11 +107,6 @@ def perfil():
     except jwt.InvalidTokenError:
         return jsonify({"error": "Token inválido"}), 401
 
-# ==========================================
-# 4. CRUD DE DOCUMENTOS (Protegido con JWT)
-# ==========================================
-# (Nota: En un sistema real, deberías proteger estas rutas con el token JWT. 
-# Para no hacerte perder tiempo ahora, las dejo abiertas, pero puedes agregar la validación del token si te sobra tiempo).
 
 @app.route('/api/documentos', methods=['GET'])
 def listar_documentos():
@@ -165,9 +154,7 @@ def registrar_documento():
         cursor.close()
         conn.close()
 
-# ==========================================
-# 5. DERIVACIÓN DE DOCUMENTOS
-# ==========================================
+
 @app.route('/api/derivaciones', methods=['POST'])
 def derivar_documento():
     data = request.get_json()
@@ -198,9 +185,7 @@ def derivar_documento():
         cursor.close()
         conn.close()
 
-# ==========================================
-# 6. REPORTES (Agregación SQL)
-# ==========================================
+
 @app.route('/api/reportes/pendientes', methods=['GET'])
 def reporte_pendientes():
     conn = get_db_connection()
@@ -218,6 +203,26 @@ def reporte_pendientes():
     cursor.close()
     conn.close()
     return jsonify(reporte), 200
+
+@app.route('/api/reportes/tiempos', methods=['GET'])
+def reporte_tiempos():
+    conn = get_db_connection()
+    if conn is None: return jsonify({"error": "Error BD"}), 500
+    cursor = conn.cursor(dictionary=True)
+    
+    query = """
+        SELECT u.nombre AS unidad, 
+               AVG(DATEDIFF(d.fecha_finalizacion, d.fecha_recepcion)) AS dias_promedio
+        FROM documento d
+        JOIN unidad u ON d.id_unidad_actual = u.id_unidad
+        WHERE d.estado = 'finalizado' AND d.fecha_finalizacion IS NOT NULL
+        GROUP BY u.nombre
+    """
+    cursor.execute(query)
+    reporte = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return jsonify(reporte if reporte else []), 200
 
 
 if __name__ == '__main__':

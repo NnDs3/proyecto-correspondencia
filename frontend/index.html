@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Correspondencia | UMSA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+    <!-- ================= VISTA LOGIN ================= -->
+    <div id="loginSection" class="d-flex align-items-center justify-content-center vh-100 bg-dark">
+        <div class="card login-card shadow-lg border-0" style="width: 100%; max-width: 400px;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-primary">Sistema de Correspondencia</h3>
+                    <p class="text-muted small">Universidad Mayor de San Andrés</p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-secondary">Correo Institucional</label>
+                    <input type="email" id="email" class="form-control" value="ana@inst.bo" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-secondary">Contraseña</label>
+                    <input type="password" id="password" class="form-control" value="hash_demo_1" required>
+                </div>
+                
+                <!-- Botón con la función onclick directa -->
+                <button type="button" onclick="login()" class="btn btn-primary w-100 fw-bold py-2">
+                    Acceder al Sistema
+                </button>
+                
+                <div id="loginError" class="alert alert-danger mt-3 d-none small" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= VISTA PANEL DE CONTROL (DASHBOARD) ================= -->
+    <!-- OJO: Empieza oculto con d-none -->
+    <div id="systemSection" class="d-none">
+        <div class="d-flex">
+            
+            <!-- MENÚ LATERAL (SIDEBAR) -->
+            <div class="sidebar bg-dark text-white p-3 d-flex flex-column" style="width: 250px; min-height: 100vh;">
+                <h5 class="fw-bold text-center mb-4 border-bottom pb-3 text-primary">Correspondencia UMSA</h5>
+                
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item mb-2">
+                        <a href="#" class="nav-link text-white active" onclick="showTab('documentos', this)">
+                            📁 Documentos Recibidos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white" onclick="showTab('reportes', this)">
+                            📊 Reportes y Estadísticas
+                        </a>
+                    </li>
+                </ul>
+                
+                <hr class="text-secondary">
+                <button onclick="logout()" class="btn btn-outline-danger w-100 btn-sm">Cerrar Sesión</button>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="content p-4 w-100">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <h2 class="fw-bold text-secondary m-0">Panel de Administración</h2>
+                    <div class="badge bg-info text-dark">Sesión Activa: Admin</div>
+                </div>
+
+                <!-- Pestaña 1: Documentos -->
+                <div id="tab-documentos" class="tab-content-custom">
+                    <h4 class="mb-3 text-dark">Registro de Documentos</h4>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Fecha Recepción</th>
+                                            <th>Remitente</th>
+                                            <th>Asunto</th>
+                                            <th>Estado</th>
+                                            <th>Ubicación Actual</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tablaDocumentos">
+                                        <!-- Datos inyectados por JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña 2: Reportes (Oculta al inicio) -->
+                <div id="tab-reportes" class="tab-content-custom d-none">
+                    <div class="row">
+                        <!-- Reporte de Pendientes -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-primary text-white fw-bold">
+                                    Documentos Pendientes por Unidad
+                                </div>
+                                <div class="card-body">
+                                    <ul id="listaReportes" class="list-group list-group-flush">
+                                        <!-- Datos inyectados por JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reporte de Tiempos -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-success text-white fw-bold">
+                                    Tiempo Promedio de Atención (Días)
+                                </div>
+                                <div class="card-body">
+                                    <ul id="listaTiempos" class="list-group list-group-flush">
+                                        <!-- Datos inyectados por JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
