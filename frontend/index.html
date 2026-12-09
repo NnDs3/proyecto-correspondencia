@@ -9,7 +9,6 @@
 </head>
 <body class="bg-light">
 
-    <!-- ================= VISTA LOGIN ================= -->
     <div id="loginSection" class="d-flex align-items-center justify-content-center vh-100 bg-dark">
         <div class="card login-card shadow-lg border-0" style="width: 100%; max-width: 400px;">
             <div class="card-body p-5">
@@ -27,7 +26,6 @@
                     <input type="password" id="password" class="form-control" value="hash_demo_1" required>
                 </div>
                 
-                <!-- Botón con la función onclick directa -->
                 <button type="button" onclick="login()" class="btn btn-primary w-100 fw-bold py-2">
                     Acceder al Sistema
                 </button>
@@ -37,8 +35,6 @@
         </div>
     </div>
 
-    <!-- ================= VISTA PANEL DE CONTROL (DASHBOARD) ================= -->
-    <!-- OJO: Empieza oculto con d-none -->
     <div id="systemSection" class="d-none">
         <div class="d-flex">
             
@@ -63,7 +59,7 @@
                 <button onclick="logout()" class="btn btn-outline-danger w-100 btn-sm">Cerrar Sesión</button>
             </div>
 
-            <!-- CONTENIDO PRINCIPAL -->
+
             <div class="content p-4 w-100">
                 
                 <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
@@ -71,7 +67,6 @@
                     <div class="badge bg-info text-dark">Sesión Activa: Admin</div>
                 </div>
 
-                <!-- Pestaña 1: Documentos -->
                 <div id="tab-documentos" class="tab-content-custom">
                     <h4 class="mb-3 text-dark">Registro de Documentos</h4>
                     <div class="card shadow-sm border-0">
@@ -89,7 +84,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="tablaDocumentos">
-                                        <!-- Datos inyectados por JS -->
+
                                     </tbody>
                                 </table>
                             </div>
@@ -97,10 +92,9 @@
                     </div>
                 </div>
 
-                <!-- Pestaña 2: Reportes (Oculta al inicio) -->
                 <div id="tab-reportes" class="tab-content-custom d-none">
                     <div class="row">
-                        <!-- Reporte de Pendientes -->
+
                         <div class="col-md-6 mb-4">
                             <div class="card shadow-sm border-0 h-100">
                                 <div class="card-header bg-primary text-white fw-bold">
@@ -108,13 +102,12 @@
                                 </div>
                                 <div class="card-body">
                                     <ul id="listaReportes" class="list-group list-group-flush">
-                                        <!-- Datos inyectados por JS -->
+
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Reporte de Tiempos -->
+
                         <div class="col-md-6 mb-4">
                             <div class="card shadow-sm border-0 h-100">
                                 <div class="card-header bg-success text-white fw-bold">
@@ -122,7 +115,7 @@
                                 </div>
                                 <div class="card-body">
                                     <ul id="listaTiempos" class="list-group list-group-flush">
-                                        <!-- Datos inyectados por JS -->
+
                                     </ul>
                                 </div>
                             </div>

@@ -1,13 +1,12 @@
 const API_URL = "http://127.0.0.1:5000/api";
 let tokenJWT = "";
 
-// 1. Función de Login
 async function login() {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     const errorP = document.getElementById('loginError');
     
-    // Ocultar error previo
+ 
     errorP.classList.add('d-none'); 
 
     try {
