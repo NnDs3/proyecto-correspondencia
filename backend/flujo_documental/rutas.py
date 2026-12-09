@@ -16,12 +16,13 @@ def manejar_error(e):
 @jwt_required()
 def derivar(id_documento):
     datos = request.get_json(silent=True) or {}
-    if "id_unidad_destino" not in datos:
-        raise ErrorDeFlujo("Falta el campo id_unidad_destino")
+    for campo in ("id_unidad_destino", "id_responsable_destino"):
+        if campo not in datos:
+            raise ErrorDeFlujo(f"Falta el campo {campo}")
     resultado = servicio.derivar_documento(
         id_documento,
         datos["id_unidad_destino"],
-        datos.get("id_responsable_destino"),
+        datos["id_responsable_destino"],
         datos.get("observacion"),
     )
     return jsonify(resultado), 200

@@ -14,12 +14,13 @@ def _consultar(sql, params=()):
 def documentos_pendientes(id_unidad=None):
     sql = """
         SELECT d.id_documento, d.codigo, d.remitente, d.asunto, d.estado,
-               u.nombre AS unidad_actual, us.nombre AS responsable_actual,
+               u.nombre AS unidad_actual, u.sigla,
+               us.nombre AS responsable_actual,
                d.fecha_recepcion,
-               TIMESTAMPDIFF(HOUR, d.fecha_recepcion, NOW()) AS horas_pendiente
-        FROM documentos d
-        JOIN unidades u ON u.id_unidad = d.id_unidad_actual
-        LEFT JOIN usuarios us ON us.id_usuario = d.id_responsable_actual
+               DATEDIFF(CURDATE(), d.fecha_recepcion) AS dias_pendiente
+        FROM documento d
+        JOIN unidad u ON u.id_unidad = d.id_unidad_actual
+        JOIN usuario us ON us.id_usuario = d.id_responsable_actual
         WHERE d.estado <> 'finalizado'
     """
     params = []
@@ -32,11 +33,11 @@ def documentos_pendientes(id_unidad=None):
 
 def pendientes_por_unidad():
     return _consultar("""
-        SELECT u.nombre AS unidad, COUNT(d.id_documento) AS pendientes
-        FROM unidades u
-        LEFT JOIN documentos d
+        SELECT u.nombre AS unidad, u.sigla, COUNT(d.id_documento) AS pendientes
+        FROM unidad u
+        LEFT JOIN documento d
                ON d.id_unidad_actual = u.id_unidad AND d.estado <> 'finalizado'
-        GROUP BY u.id_unidad, u.nombre
+        GROUP BY u.id_unidad, u.nombre, u.sigla
         ORDER BY pendientes DESC
     """)
 
@@ -45,26 +46,25 @@ def tiempos_atencion():
     documentos = _consultar("""
         SELECT d.codigo, d.asunto, u.nombre AS unidad_final,
                d.fecha_recepcion, d.fecha_finalizacion,
-               TIMESTAMPDIFF(HOUR, d.fecha_recepcion, d.fecha_finalizacion)
-                   AS horas_atencion
-        FROM documentos d
-        JOIN unidades u ON u.id_unidad = d.id_unidad_actual
+               DATEDIFF(d.fecha_finalizacion, d.fecha_recepcion) AS dias_atencion
+        FROM documento d
+        JOIN unidad u ON u.id_unidad = d.id_unidad_actual
         WHERE d.estado = 'finalizado'
         ORDER BY d.fecha_finalizacion DESC
     """)
-    horas = [d["horas_atencion"] for d in documentos]
-    promedio = round(sum(horas) / len(horas), 2) if horas else None
-    return {"promedio_horas": promedio, "documentos": documentos}
+    dias = [d["dias_atencion"] for d in documentos]
+    promedio = round(sum(dias) / len(dias), 2) if dias else None
+    return {"promedio_dias": promedio, "documentos": documentos}
 
 
 def historial_documento(id_documento):
     return _consultar("""
         SELECT dv.fecha_derivacion, uo.nombre AS desde, ud.nombre AS hacia,
                us.nombre AS responsable_destino, dv.observacion
-        FROM derivaciones dv
-        JOIN unidades uo ON uo.id_unidad = dv.id_unidad_origen
-        JOIN unidades ud ON ud.id_unidad = dv.id_unidad_destino
-        LEFT JOIN usuarios us ON us.id_usuario = dv.id_responsable_destino
+        FROM derivacion dv
+        JOIN unidad uo ON uo.id_unidad = dv.id_unidad_origen
+        JOIN unidad ud ON ud.id_unidad = dv.id_unidad_destino
+        JOIN usuario us ON us.id_usuario = dv.id_responsable_destino
         WHERE dv.id_documento = %s
-        ORDER BY dv.fecha_derivacion ASC
+        ORDER BY dv.fecha_derivacion ASC, dv.id_derivacion ASC
     """, (id_documento,))
