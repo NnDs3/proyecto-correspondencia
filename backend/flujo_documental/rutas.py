@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
-from flask_jwt_extended import jwt_required
 
 from . import reportes, servicio
+from .auth import token_requerido
 from .servicio import ErrorDeFlujo
 
 flujo_bp = Blueprint("flujo_documental", __name__, url_prefix="/api")
@@ -13,7 +13,7 @@ def manejar_error(e):
 
 
 @flujo_bp.post("/documentos/<int:id_documento>/derivar")
-@jwt_required()
+@token_requerido
 def derivar(id_documento):
     datos = request.get_json(silent=True) or {}
     for campo in ("id_unidad_destino", "id_responsable_destino"):
@@ -29,7 +29,7 @@ def derivar(id_documento):
 
 
 @flujo_bp.put("/documentos/<int:id_documento>/estado")
-@jwt_required()
+@token_requerido
 def actualizar_estado(id_documento):
     datos = request.get_json(silent=True) or {}
     if "estado" not in datos:

@@ -1,11 +1,6 @@
-import os
 import mysql.connector
+from flask import current_app
 
 
 def get_connection():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "flujo"),
-        password=os.getenv("DB_PASSWORD", "flujo123"),
-        database=os.getenv("DB_NAME", "correspondencia"),
-    )
+    return mysql.connector.connect(**current_app.config["DB_CONFIG"])
