@@ -7,14 +7,13 @@ import datetime
 from flask_bcrypt import Bcrypt
 
 app = Flask(__name__)
-CORS(app) # Permite que el frontend (HTML/JS) se conecte sin errores
+CORS(app)
 bcrypt = Bcrypt(app)
 
-# --- CONFIGURACIÓN ---
-# Clave secreta para firmar los tokens JWT (En producción debe ser más segura)
+
 app.config['SECRET_KEY'] = 'clave_secreta_institucional_2026'
 
-# Configuración de la Base de Datos (Cámbiala según lo que haya hecho tu compañero del Inciso A)
+
 db_config = {
     'host': 'localhost',
     'user': 'root',
