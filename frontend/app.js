@@ -21,11 +21,10 @@ async function login() {
         if (response.ok) {
             tokenJWT = data.token;
             
-            // OCULTAR LOGIN y MOSTRAR PANEL USANDO LAS CLASES DE BOOTSTRAP
+            
             document.getElementById('loginSection').classList.add('d-none');
             document.getElementById('systemSection').classList.remove('d-none');
             
-            // Cargar todos los datos
             cargarDocumentos();
             cargarReportes();
             cargarTiempos();
